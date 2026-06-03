@@ -88,3 +88,10 @@
     background-color: #cc2222;
     border-color: #880000;
 }
+
+
+img.pripyat-logo {
+    position: absolute;
+    width: 330px;
+    top: 20px;
+}

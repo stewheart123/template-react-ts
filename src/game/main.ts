@@ -1,24 +1,19 @@
 import { Boot } from './scenes/Boot';
-import { GameOver } from './scenes/GameOver';
 import { Preloader } from './scenes/Preloader';
-import { Ready } from './scenes/Ready';
-import { RoundComplete } from './scenes/RoundComplete';
-import { Select } from './scenes/Select';
+import { ReactorBg } from './scenes/ReactorBg';
 import { AUTO, Game } from 'phaser';
+import { PHASE_COLORS } from './phaseColors';
 
 const config: Phaser.Types.Core.GameConfig = {
     type: AUTO,
     width: 320,
     height: 500,
     parent: 'game-container',
-    backgroundColor: '#028af8',
+    backgroundColor: `#${PHASE_COLORS.ready.toString(16).padStart(6, '0')}`,
     scene: [
         Boot,
         Preloader,
-        Ready,
-        Select,
-        GameOver,
-        RoundComplete
+        ReactorBg
     ]
 };
 

@@ -84,7 +84,8 @@ function App()
                 )}
                 {phase === 'gameover' && (
                     <>
-                        <p>Game over — you hit a broken core</p>
+                        <p>Game over — you hit a broken core!!!</p>
+            
                         <button type="button" className="game-status__btn" onClick={handlePlayAgain}>
                             Play again
                         </button>
@@ -95,7 +96,7 @@ function App()
                         <p>Round complete!</p>
                         {reactorModel.willBumpDifficulty() ? (
                             <p className="game-status__next-round">
-                                Next round: {coresToFix + 1} cores to test
+                                Next round: {coresToFix + 2} cores to test
                             </p>
                         ) : (
                             <p className="game-status__next-round">
@@ -126,6 +127,7 @@ function App()
             </div>
 
             <Worker />
+            <img className="pripyat-logo" src="/assets/pripyat.png" alt="" />
         </div>
     );
 }
