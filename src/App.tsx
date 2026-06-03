@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { PhaserGame } from './PhaserGame';
 import { EventBus } from './game/EventBus';
 import { ReactorCore } from './reactorCore';
-import { reactorModel, ReactorPhase } from './game/models/ReactorModel';
+import { reactorModel, ReactorPhase, MAX_CORES_TO_FIX } from './game/models/ReactorModel';
 
 function App()
 {
@@ -23,7 +23,7 @@ function App()
     }, []);
 
     useEffect(() => {
-        reactorModel.resetToReady();
+        reactorModel.resetGame();
         syncFromModel();
         emitPhase('ready');
     }, [syncFromModel, emitPhase]);
@@ -35,7 +35,12 @@ function App()
     };
 
     const handlePlayAgain = () => {
-        reactorModel.resetToReady();
+        if (phase === 'roundComplete') {
+            reactorModel.bumpDifficulty();
+            reactorModel.resetToReady();
+        } else {
+            reactorModel.resetGame();
+        }
         syncFromModel();
         emitPhase('ready');
     };
@@ -86,6 +91,15 @@ function App()
                 {phase === 'roundComplete' && (
                     <>
                         <p>Round complete!</p>
+                        {reactorModel.willBumpDifficulty() ? (
+                            <p className="game-status__next-round">
+                                Next round: {coresToFix + 1} cores to fix
+                            </p>
+                        ) : (
+                            <p className="game-status__next-round">
+                                Max difficulty reached ({MAX_CORES_TO_FIX} cores)
+                            </p>
+                        )}
                         <button type="button" className="game-status__btn" onClick={handlePlayAgain}>
                             Play again
                         </button>

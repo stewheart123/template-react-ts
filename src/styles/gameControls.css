@@ -24,6 +24,11 @@
     font-size: 22px;
 }
 
+.game-status__next-round {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
 .game-status__btn {
     padding: 8px 20px;
     font-size: 16px;

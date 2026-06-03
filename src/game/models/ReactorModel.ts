@@ -3,10 +3,12 @@ export type ReactorPhase = 'ready' | 'select' | 'gameover' | 'roundComplete';
 export type ClickResult = 'ok' | 'win' | 'lose' | 'ignored';
 
 export const GRID_SIZE = 25;
+export const INITIAL_CORES_TO_FIX = 3;
+export const MAX_CORES_TO_FIX = GRID_SIZE - 1;
 
 export class ReactorModel {
     reactoCores: number[] = Array(GRID_SIZE).fill(0);
-    coresToFix: number = 3;
+    coresToFix: number = INITIAL_CORES_TO_FIX;
     phase: ReactorPhase = 'ready';
     fixedCount: number = 0;
 
@@ -14,6 +16,19 @@ export class ReactorModel {
         this.phase = 'ready';
         this.fixedCount = 0;
         this.reactoCores = Array(GRID_SIZE).fill(0);
+    }
+
+    resetGame(): void {
+        this.coresToFix = INITIAL_CORES_TO_FIX;
+        this.resetToReady();
+    }
+
+    bumpDifficulty(): void {
+        this.coresToFix = Math.min(this.coresToFix + 2, MAX_CORES_TO_FIX);
+    }
+
+    willBumpDifficulty(): boolean {
+        return this.coresToFix < MAX_CORES_TO_FIX;
     }
 
     startRound(): void {
