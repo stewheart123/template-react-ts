@@ -1,7 +1,7 @@
 import { Display, GameObjects, Scene } from 'phaser';
 
 import { EventBus } from '../EventBus';
-import { SpinModel } from '../models/SpinModel';
+import { spinModel, SpinModel } from '../models/SpinModel';
 
 export class MainMenu extends Scene
 {
@@ -24,7 +24,7 @@ export class MainMenu extends Scene
     }
 
     updateText () {
-        this.title.text = `${SpinModel.spins}`;
+        this.title.text = `${spinModel.spins}`;
     }
 
     create ()
@@ -33,13 +33,14 @@ export class MainMenu extends Scene
 
        // this.logo = this.add.image(512, 300, 'logo').setDepth(100);
 
-        this.title = this.add.text(0, 0, `${SpinModel.spins}`, {
+        this.title = this.add.text(0, 0, `${spinModel.spins}`, {
             fontFamily: 'Arial Black', fontSize: 38, color: '#ffffff',
             stroke: '#000000', strokeThickness: 8,
             align: 'center'
         }).setOrigin(0).setDepth(100);
 
         EventBus.emit('current-scene-ready', this);
+        console.warn("main emit");
     }
 
 

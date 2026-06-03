@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { IRefPhaserGame, PhaserGame } from './PhaserGame';
 import { MainMenu } from './game/scenes/MainMenu';
 import { EventBus } from './game/EventBus';
+import { spinModel } from './game/models/SpinModel';
 
 function App()
 {
@@ -17,7 +18,9 @@ function App()
         if (scene instanceof MainMenu)
             {
             EventBus.emit('test-emit');
+            console.warn("test emit called");
             scene.setRandomColour();
+            spinModel.spins = spinModel.spins + 1;
             scene.updateText();
             
         }

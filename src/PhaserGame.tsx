@@ -49,6 +49,7 @@ export const PhaserGame = forwardRef<IRefPhaserGame, IProps>(function PhaserGame
 
     useEffect(() =>
     {
+        console.warn(ref);
         EventBus.on('test-emit',() => {
             console.warn('test-emit');
         });
@@ -72,6 +73,7 @@ export const PhaserGame = forwardRef<IRefPhaserGame, IProps>(function PhaserGame
         });
         return () =>
         {
+            console.warn("use effect remove");
             EventBus.removeListener('current-scene-ready');
             EventBus.removeListener('test-emit');
         }
