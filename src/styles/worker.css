@@ -1,0 +1,20 @@
+.worker-column {
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 176px);
+    transform: translateY(-50%);
+    width: 310px;
+    height: 680px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.worker-column__sprite {
+    max-width: 125%;
+    max-height: 125%;
+    width: auto;
+    height: auto;
+}

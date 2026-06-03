@@ -6,8 +6,8 @@
     width: 280px;
     text-align: center;
     color: #fff;
-    font-family: Arial, sans-serif;
-    font-size: 16px;
+    font-family: 'Aldrich';
+    font-size: 26px;
     z-index: 10;
 }
 
@@ -16,12 +16,14 @@
 }
 
 .game-status__cores-to-fix {
-    font-size: 18px;
+    font-family: 'Aldrich';
+    font-size: 36px;
     margin-bottom: 12px !important;
 }
 
 .game-status__cores-to-fix strong {
-    font-size: 22px;
+    font-family: 'Aldrich';
+    font-size: 36px;
 }
 
 .game-status__next-round {
@@ -37,6 +39,7 @@
     border-radius: 4px;
     background-color: #ffffff;
     color: #2a4a6e;
+    font-family: 'Geo';
 }
 
 .game-status__btn:hover {

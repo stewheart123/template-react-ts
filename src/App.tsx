@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PhaserGame } from './PhaserGame';
-import { WorkerGame } from './WorkerGame';
+import { Worker } from './Worker';
 import { EventBus } from './game/EventBus';
 import { ReactorCore } from './reactorCore';
 import { reactorModel, ReactorPhase, MAX_CORES_TO_FIX } from './game/models/ReactorModel';
@@ -66,7 +66,7 @@ function App()
 
                 <div className="game-status">
                 <p className="game-status__cores-to-fix">
-                    Cores to fix: <strong>{coresToFix}</strong>
+                    Cores to test: <strong>{coresToFix}</strong>
                 </p>
 
                 {phase === 'ready' && (
@@ -79,12 +79,12 @@ function App()
                 )}
                 {phase === 'select' && (
                     <p>
-                        Avoid traps — progress ({fixedCount}/{coresToFix})
+                        Avoid broken cores — progress ({fixedCount}/{coresToFix})
                     </p>
                 )}
                 {phase === 'gameover' && (
                     <>
-                        <p>Game over — you hit a trap</p>
+                        <p>Game over — you hit a broken core</p>
                         <button type="button" className="game-status__btn" onClick={handlePlayAgain}>
                             Play again
                         </button>
@@ -95,7 +95,7 @@ function App()
                         <p>Round complete!</p>
                         {reactorModel.willBumpDifficulty() ? (
                             <p className="game-status__next-round">
-                                Next round: {coresToFix + 1} cores to fix
+                                Next round: {coresToFix + 1} cores to test
                             </p>
                         ) : (
                             <p className="game-status__next-round">
@@ -125,7 +125,7 @@ function App()
                 </div>
             </div>
 
-            <WorkerGame />
+            <Worker />
         </div>
     );
 }
