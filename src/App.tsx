@@ -18,6 +18,8 @@ function App()
             {
             EventBus.emit('test-emit');
             scene.setRandomColour();
+            scene.updateText();
+            
         }
     };
 
