@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useLayoutEffect, useRef } from 'react';
 import StartGame from './game/main';
 import { EventBus } from './game/EventBus';
+import { ReactorPhase } from './game/models/ReactorModel';
 
 export interface IRefPhaserGame
 {
@@ -12,6 +13,13 @@ interface IProps
 {
     currentActiveScene?: (scene_instance: Phaser.Scene) => void
 }
+
+const PHASE_SCENE: Record<ReactorPhase, string> = {
+    ready: 'Ready',
+    select: 'Select',
+    gameover: 'GameOver',
+    roundComplete: 'RoundComplete',
+};
 
 export const PhaserGame = forwardRef<IRefPhaserGame, IProps>(function PhaserGame({ currentActiveScene }, ref)
 {
@@ -49,17 +57,11 @@ export const PhaserGame = forwardRef<IRefPhaserGame, IProps>(function PhaserGame
 
     useEffect(() =>
     {
-        console.warn(ref);
-        EventBus.on('test-emit',() => {
-            console.warn('test-emit');
-        });
         EventBus.on('current-scene-ready', (scene_instance: Phaser.Scene) =>
         {
             if (currentActiveScene && typeof currentActiveScene === 'function')
             {
-
                 currentActiveScene(scene_instance);
-
             }
 
             if (typeof ref === 'function')
@@ -69,20 +71,25 @@ export const PhaserGame = forwardRef<IRefPhaserGame, IProps>(function PhaserGame
             {
                 ref.current = { game: game.current, scene: scene_instance };
             }
-            
         });
+
+        EventBus.on('reactor-phase', (phase: ReactorPhase) =>
+        {
+            if (game.current)
+            {
+                game.current.scene.start(PHASE_SCENE[phase]);
+            }
+        });
+
         return () =>
         {
-            console.warn("use effect remove");
             EventBus.removeListener('current-scene-ready');
-            EventBus.removeListener('test-emit');
+            EventBus.removeListener('reactor-phase');
         }
     }, [currentActiveScene, ref]);
 
     return (
-        <div id="game-container">
-            
-        </div>
+        <div id="game-container"></div>
     );
 
 });

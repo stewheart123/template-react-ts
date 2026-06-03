@@ -1,14 +1,82 @@
-.spin-controls {
+.game-status {
     position: absolute;
-    bottom: 80px;
-    width: 100px;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
     text-align: center;
-    background-color: #85747487;
-    height: 100px;
-    border-radius: 100px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    z-index: 10;
+}
+
+.game-status p {
+    margin: 0 0 8px;
+}
+
+.game-status__cores-to-fix {
+    font-size: 18px;
+    margin-bottom: 12px !important;
+}
+
+.game-status__cores-to-fix strong {
+    font-size: 22px;
+}
+
+.game-status__btn {
+    padding: 8px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #2a4a6e;
+}
+
+.game-status__btn:hover {
+    background-color: #e8e8e8;
+}
+
+.rod-container__master {
+    background-color: #4531317a;
+    width: 320px;
+    padding: 8px;
+    position: absolute;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    box-sizing: border-box;
+}
+
+.rod-container__row {
     display: flex;
     justify-content: center;
-    align-items: center;
-    font-size: 20px;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.rod-container__rod {
+    background-color: black;
+    height: 40px;
+    width: 50px;
+    border: 2px solid blue;
     cursor: pointer;
+    box-sizing: border-box;
+}
+
+.rod-container__rod[aria-disabled="true"] {
+    cursor: default;
+}
+
+.rod--fixed {
+    background-color: #4a9eff;
+    border-color: #2a6ebd;
+}
+
+.rod--trap {
+    background-color: #cc2222;
+    border-color: #880000;
 }
