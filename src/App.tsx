@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { IRefPhaserGame, PhaserGame } from './PhaserGame';
 import { MainMenu } from './game/scenes/MainMenu';
+import { EventBus } from './game/EventBus';
 
 function App()
 {
@@ -12,9 +13,10 @@ function App()
     const handleSpin = () =>
     {
         const scene = phaserRef.current?.scene;
-
+        
         if (scene instanceof MainMenu)
-        {
+            {
+            EventBus.emit('test-emit');
             scene.setRandomColour();
         }
     };
