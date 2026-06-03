@@ -20,9 +20,45 @@ body {
     width: 100%;
     height: 100vh;
     overflow: hidden;
+}
+
+.app-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.game-column {
+    position: relative;
+    width: 320px;
+    height: 500px;
+    flex-shrink: 0;
+}
+
+.worker-column {
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 176px);
+    transform: translateY(-50%);
+    width: 240px;
+    height: 500px;
+    pointer-events: none;
+}
+
+.worker-column canvas {
+    pointer-events: auto;
+}
+
+#worker-container canvas {
+    display: block;
+}
+
+#worker-container {
+    width: 100%;
+    height: 100%;
 }
 
 .spritePosition {

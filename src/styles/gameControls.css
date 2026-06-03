@@ -1,4 +1,4 @@
-.game-status {
+.game-column .game-status {
     position: absolute;
     top: 20px;
     left: 50%;
@@ -43,12 +43,12 @@
     background-color: #e8e8e8;
 }
 
-.rod-container__master {
+.game-column .rod-container__master {
     background-color: #4531317a;
     width: 320px;
     padding: 8px;
     position: absolute;
-    bottom: 200px;
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;

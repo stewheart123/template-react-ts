@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PhaserGame } from './PhaserGame';
+import { WorkerGame } from './WorkerGame';
 import { EventBus } from './game/EventBus';
 import { ReactorCore } from './reactorCore';
 import { reactorModel, ReactorPhase, MAX_CORES_TO_FIX } from './game/models/ReactorModel';
@@ -59,10 +60,11 @@ function App()
     const rodsDisabled = phase !== 'select';
 
     return (
-        <div id="app">
-            <PhaserGame />
+        <div id="app" className="app-shell">
+            <div className="game-column">
+                <PhaserGame />
 
-            <div className="game-status">
+                <div className="game-status">
                 <p className="game-status__cores-to-fix">
                     Cores to fix: <strong>{coresToFix}</strong>
                 </p>
@@ -105,22 +107,25 @@ function App()
                         </button>
                     </>
                 )}
-            </div>
+                </div>
 
-            <div className="rod-container__master">
-                <div className="rod-container__row">
-                    {cores.map((value, index) => (
-                        <ReactorCore
-                            key={index}
-                            index={index}
-                            value={value}
-                            phase={phase}
-                            disabled={rodsDisabled}
-                            onClick={handleCoreClick}
-                        />
-                    ))}
+                <div className="rod-container__master">
+                    <div className="rod-container__row">
+                        {cores.map((value, index) => (
+                            <ReactorCore
+                                key={index}
+                                index={index}
+                                value={value}
+                                phase={phase}
+                                disabled={rodsDisabled}
+                                onClick={handleCoreClick}
+                            />
+                        ))}
+                    </div>
                 </div>
             </div>
+
+            <WorkerGame />
         </div>
     );
 }
